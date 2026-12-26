@@ -940,10 +940,6 @@ button {
   font-weight: 700;
 }
 
-.site-footer__contact {
-  font-style: normal;
-}
-
 .site-footer__list {
   color: var(--color-text-muted);
 }
@@ -1065,7 +1061,7 @@ button {
   }
 
   .site-footer__grid {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
     gap: clamp(32px, 7vw, 96px);
   }
 
