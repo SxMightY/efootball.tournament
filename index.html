@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!--
+    CHANGING THE TOURNAMENT NAME
+    Use Find and Replace in VS Code (Ctrl+H, or Cmd+Option+F on Mac) and replace
+    every "Elite eFootball Cup" in this file. Nothing in style.css needs to change.
+  -->
+  <title>Elite eFootball Cup | 64-player eFootball Mobile tournament</title>
+  <meta name="description" content="Elite eFootball Cup is a 64-player eFootball Mobile knockout tournament with a ₦35,000 prize pool. Entry is ₦1,000 per player.">
+  <meta name="theme-color" content="#05070f">
+
+  <!-- Browser tab icon, drawn inline so no image file is needed -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%3E%3Cpath%20d='M24%202.5%2042.6%2013.2v21.6L24%2045.5%205.4%2034.8V13.2Z'%20fill='%230a1734'%20stroke='%23f5c451'%20stroke-width='3'/%3E%3Cpath%20d='m24%2014%209.5%206.9-3.6%2011.2H18.1l-3.6-11.2Z'%20fill='%23f5c451'/%3E%3C/svg%3E">
+
+  <!-- Saira is the only external resource. Without internet the page falls back to system fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Icon library: each symbol is drawn once here and reused with <use href="#icon-..."> -->
+  <svg class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <path d="M24 2.5 42.6 13.2v21.6L24 45.5 5.4 34.8V13.2Z" fill="#0a1734" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/>
+      <path d="m24 16 7.6 5.5-2.9 9h-9.4l-2.9-9Z" fill="#f5c451"/>
+      <path d="M24 16V7.5M31.6 21.5l8-2.6M28.7 30.5l5 6.8M19.3 30.5l-5 6.8M16.4 21.5l-8-2.6" stroke="#f5c451" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M7 10v4M5 12h4M15.5 13.5h.01M18 10.5h.01"/></symbol>
+    <symbol id="icon-bracket" viewBox="0 0 24 24"><path d="M3 4h5v6H3M3 14h5v6H3M8 7h5v10H8M13 12h8"/></symbol>
+    <symbol id="icon-players" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.1.8 3.5 2.7 3.5 5.4"/></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4ZM14 6v2M14 11v2M14 16v2"/></symbol>
+    <symbol id="icon-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 8 3.8 2.8-1.4 4.4H9.6l-1.4-4.4ZM12 8V3M15.8 10.8l4.7-1.6M14.4 15.2l2.9 4M9.6 15.2l-2.9 4M8.2 10.8 3.5 9.2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6ZM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="icon-account" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.2"/><path d="M5.5 16.5c.4-1.9 1.8-2.8 3.5-2.8s3.1.9 3.5 2.8M15.5 9.5H18M15.5 13.5H18"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17.5h6"/></symbol>
+    <symbol id="icon-whistle" viewBox="0 0 24 24"><path d="M21 8H10.5A6.5 6.5 0 1 0 16 16.3V12h5ZM12 8v2.5M10 4.5 9.3 3M14 4.5l.7-1.5"/><circle cx="9.5" cy="14.5" r="2"/></symbol>
+  </svg>
+
+
+  <!-- ============ A. NAVIGATION ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home">
+        <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand__name">Elite eFootball Cup</span>
+      </a>
+
+      <!--
+        The mobile menu works without JavaScript. "Open menu" links to #menu, and CSS
+        shows the menu while it is the :target. Tapping any link changes the target,
+        so the menu closes by itself and the page moves to that section.
+      -->
+      <nav class="site-nav" id="menu" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#home">Home</a></li>
+          <li><a class="site-nav__link" href="#prizes">Prizes</a></li>
+          <li><a class="site-nav__link" href="#rules">Tournament Rules</a></li>
+          <li><a class="site-nav__link" href="#registration">Registration</a></li>
+        </ul>
+      </nav>
+
+      <a class="button button--primary button--small site-header__cta" href="#registration">Register Now</a>
+
+      <a class="menu-toggle menu-toggle--open" href="#menu" aria-label="Open menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </a>
+      <!-- "#closed" matches no element on purpose: it closes the menu without scrolling the page. -->
+      <a class="menu-toggle menu-toggle--close" href="#closed" aria-label="Close menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </a>
+    </div>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ============ B. HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__title-line">64 players.</span>
+          <span class="hero__title-line">One champion.</span>
+        </h1>
+        <p class="hero__text">Compete against the best eFootball Mobile players, prove your skills and claim the championship.</p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="#registration">Register Now</a>
+          <a class="button button--outline" href="#prizes">Explore Prizes</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div class="hero-stats__item hero-stats__item--prize">
+            <dt>Total prize pool</dt>
+            <dd>₦35,000</dd>
+          </div>
+          <div class="hero-stats__item">
+            <dt>Available slots</dt>
+            <dd>64</dd>
+          </div>
+          <div class="hero-stats__item">
+            <dt>Registration fee</dt>
+            <dd>₦1,000</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- ============ C. PRIZE POOL ============ -->
+    <section class="section" id="prizes" aria-labelledby="prizes-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="prizes-title">₦35,000 prize pool</h2>
+          <p class="section__intro">Three players leave with cash. The champion takes ₦25,000 of it.</p>
+        </header>
+
+        <!-- Listed 1st to 3rd for phones and screen readers. CSS moves 1st to the centre on wide screens. -->
+        <ol class="podium">
+          <li class="prize-card prize-card--first">
+            <span class="prize-card__rank" aria-hidden="true">1</span>
+            <h3 class="prize-card__place">1st Place</h3>
+            <p class="prize-card__amount">₦25,000</p>
+            <p class="prize-card__note">Tournament champion</p>
+          </li>
+          <li class="prize-card prize-card--second">
+            <span class="prize-card__rank" aria-hidden="true">2</span>
+            <h3 class="prize-card__place">2nd Place</h3>
+            <p class="prize-card__amount">₦5,000</p>
+            <p class="prize-card__note">Runner-up in the final</p>
+          </li>
+          <li class="prize-card prize-card--third">
+            <span class="prize-card__rank" aria-hidden="true">3</span>
+            <h3 class="prize-card__place">3rd Place</h3>
+            <p class="prize-card__amount">₦5,000</p>
+            <p class="prize-card__note">Winner of the third-place playoff</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ============ D. TOURNAMENT INFORMATION ============ -->
+    <section class="section section--raised" id="information" aria-labelledby="information-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="information-title">Tournament information</h2>
+          <p class="section__intro">Win and you advance. Lose and you are out, unless you reach the semi-finals, where third place is still up for grabs.</p>
+        </header>
+
+        <dl class="info-grid">
+          <div class="info-card info-card--wide">
+            <dt><svg class="icon info-card__icon" aria-hidden="true"><use href="#icon-phone"/></svg> Game</dt>
+            <dd>eFootball Mobile</dd>
+          </div>
+          <div class="info-card info-card--wide">
+            <dt><svg class="icon info-card__icon" aria-hidden="true"><use href="#icon-bracket"/></svg> Format</dt>
+            <dd>Single Elimination Knockout</dd>
+          </div>
+          <div class="info-card">
+            <dt><svg class="icon info-card__icon" aria-hidden="true"><use href="#icon-players"/></svg> Maximum players</dt>
+            <dd>64</dd>
+          </div>
+          <div class="info-card">
+            <dt><svg class="icon info-card__icon" aria-hidden="true"><use href="#icon-ticket"/></svg> Registration fee</dt>
+            <dd>₦1,000</dd>
+          </div>
+          <!-- 64 players need 63 knockout matches to find a champion. The playoff makes 64. -->
+          <div class="info-card">
+            <dt><svg class="icon info-card__icon" aria-hidden="true"><use href="#icon-ball"/></svg> Total matches</dt>
+            <dd>64 <small>63 knockout + third-place playoff</small></dd>
+          </div>
+        </dl>
+
+        <!-- Each bar draws one tick per match, using the "matches" value in its style. -->
+        <div class="bracket">
+          <h3 class="bracket__title">The road to the final</h3>
+          <ol class="bracket__rounds">
+            <li class="round"><span class="round__name">Round of 64</span><span class="round__bar" style="--matches: 32"></span><span class="round__count">32 matches</span></li>
+            <li class="round"><span class="round__name">Round of 32</span><span class="round__bar" style="--matches: 16"></span><span class="round__count">16 matches</span></li>
+            <li class="round"><span class="round__name">Round of 16</span><span class="round__bar" style="--matches: 8"></span><span class="round__count">8 matches</span></li>
+            <li class="round"><span class="round__name">Quarter-finals</span><span class="round__bar" style="--matches: 4"></span><span class="round__count">4 matches</span></li>
+            <li class="round"><span class="round__name">Semi-finals</span><span class="round__bar" style="--matches: 2"></span><span class="round__count">2 matches</span></li>
+            <li class="round"><span class="round__name">Third-place playoff</span><span class="round__bar" style="--matches: 1"></span><span class="round__count">1 match</span></li>
+            <li class="round round--final"><span class="round__name">Final</span><span class="round__bar" style="--matches: 1"></span><span class="round__count">1 match</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ E. REGISTRATION ============ -->
+    <section class="section" id="registration" aria-labelledby="registration-title">
+      <div class="container registration">
+
+        <div class="registration__summary">
+          <h2 class="section__title" id="registration-title">Claim your slot</h2>
+          <p class="section__intro">One entry per player. Your slot is confirmed only after your payment is confirmed.</p>
+
+          <p class="fee">
+            <span class="fee__label">Registration fee</span>
+            <strong class="fee__amount">₦1,000</strong>
+            <span class="fee__label">per player</span>
+          </p>
+
+          <ol class="steps">
+            <li class="steps__item">Enter your details exactly as they appear in the game.</li>
+            <li class="steps__item">Pay the ₦1,000 registration fee.</li>
+            <li class="steps__item">Wait for your payment and slot to be confirmed.</li>
+          </ol>
+        </div>
+
+        <!--
+          CONNECTING THE BACKEND AND PAYSTACK
+          method="dialog" makes the browser check the fields but send nothing, so no
+          player data leaves the page or appears in the URL. When your backend is ready:
+
+          1. Change the form tag to: method="post" action="https://your-domain.com/api/register"
+          2. On the server: validate every field again, check that fewer than 64 slots are
+             taken, save the player as "pending", then call Paystack's Initialize Transaction
+             API and redirect the player to the authorization_url it returns.
+             Paystack amounts are in kobo, so ₦1,000 is 100000. Set the amount on the server.
+          3. Mark the player as "paid" only after the server verifies the transaction or
+             receives a valid Paystack webhook. Never trust the redirect alone.
+          4. Keep the Paystack secret key on the server. Never put it in this file.
+          5. Delete the "form-notice" paragraph below the button, and the aria-describedby
+             attribute on the button.
+        -->
+        <form class="registration-form" method="dialog" aria-labelledby="form-title">
+          <h3 class="registration-form__title" id="form-title">Player details</h3>
+
+          <div class="field">
+            <label class="field__label" for="full-name">Full Name</label>
+            <input class="field__input" type="text" id="full-name" name="full_name" autocomplete="name" maxlength="80" required>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="gamer-tag">Gamer Tag</label>
+            <input class="field__input" type="text" id="gamer-tag" name="gamer_tag" autocomplete="nickname" autocapitalize="none" spellcheck="false" maxlength="40" required>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="whatsapp">WhatsApp Phone Number</label>
+            <input class="field__input" type="tel" id="whatsapp" name="whatsapp_number" autocomplete="tel" inputmode="tel" placeholder="0800 000 0000" pattern="[+]?[0-9 ]{10,18}" title="Use 10 to 18 digits. Spaces and a leading + are allowed." aria-describedby="whatsapp-hint" required>
+            <p class="field__hint" id="whatsapp-hint">Use a number that is active on WhatsApp.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="efootball-id">eFootball User ID</label>
+            <input class="field__input" type="text" id="efootball-id" name="efootball_user_id" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="efootball-id-hint" required>
+            <p class="field__hint" id="efootball-id-hint">Copy it exactly as shown in the game.</p>
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="email">Email Address</label>
+            <input class="field__input" type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="120" required>
+          </div>
+
+          <div class="registration-form__footer">
+            <p class="total"><span>Total to pay</span> <strong>₦1,000</strong></p>
+            <button class="button button--gold button--block" type="submit" aria-describedby="form-notice">Register &amp; Pay ₦1,000</button>
+            <p class="form-notice" id="form-notice"><strong>Online registration is not open yet.</strong> This form does not send your details or take payment.</p>
+            <p class="registration-form__terms">By registering you agree to the <a href="#rules">tournament rules</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ============ F. TOURNAMENT RULES ============ -->
+    <section class="section section--raised" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" id="rules-title">Tournament rules</h2>
+          <p class="section__intro">Read these before you register. They apply to every player and every match.</p>
+        </header>
+
+        <ul class="rules-grid">
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-players"/></svg>
+            <h3 class="rule-card__title">64 players only</h3>
+            <p>Only 64 participants are allowed. Registration closes when every slot is filled.</p>
+          </li>
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-ticket"/></svg>
+            <h3 class="rule-card__title">₦1,000 to enter</h3>
+            <p>Registration costs ₦1,000 for each player.</p>
+          </li>
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-check"/></svg>
+            <h3 class="rule-card__title">Paid entries qualify</h3>
+            <p>Only confirmed paid registrations qualify. Filling in the form does not reserve a slot.</p>
+          </li>
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-account"/></svg>
+            <h3 class="rule-card__title">Use your own account</h3>
+            <p>Players must use their own eFootball accounts, matching the User ID they registered with.</p>
+          </li>
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-calendar"/></svg>
+            <h3 class="rule-card__title">Follow the schedule</h3>
+            <p>Match schedules will be announced. Check for your fixture and be ready to play on time.</p>
+          </li>
+          <li class="rule-card">
+            <svg class="icon rule-card__icon" aria-hidden="true"><use href="#icon-whistle"/></svg>
+            <h3 class="rule-card__title">Fair play and disputes</h3>
+            <p>Disconnection, cheating and match disputes will be handled according to the published tournament rules.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============ G. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <a class="brand brand--large" href="#home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand__name">Elite eFootball Cup</span>
+        </a>
+        <p class="site-footer__slogan">Sixty-four enter. One lifts the cup.</p>
+      </div>
+
+      <nav aria-labelledby="footer-nav-title">
+        <h2 class="site-footer__title" id="footer-nav-title">Explore</h2>
+        <ul class="site-footer__list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#prizes">Prizes</a></li>
+          <li><a href="#rules">Tournament Rules</a></li>
+          <li><a href="#registration">Registration</a></li>
+        </ul>
+      </nav>
+
+      <!-- PLACEHOLDERS: replace the email, phone number and handle with your real contact details. -->
+      <div>
+        <h2 class="site-footer__title">Contact</h2>
+        <address class="site-footer__contact">
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            <li><a href="tel:+2340000000000">WhatsApp: +234 000 000 0000</a></li>
+            <li>Instagram: @yourhandle</li>
+          </ul>
+        </address>
+      </div>
+    </div>
+
+    <div class="container site-footer__legal">
+      <p>&copy; 2026 Elite eFootball Cup. All rights reserved.</p>
+      <p>Community tournament. Not affiliated with or endorsed by Konami.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1258 @@
+/* ==========================================================================
+   ELITE eFOOTBALL CUP
+
+   1.  Variables
+   2.  Base
+   3.  Layout and sections
+   4.  Buttons and icons
+   5.  Header and navigation
+   6.  Hero
+   7.  Prizes
+   8.  Tournament information
+   9.  Registration
+   10. Rules
+   11. Footer
+   12. Tablets and up      (min-width: 640px)
+   13. Side-by-side hero   (landscape phones, laptops and up)
+   14. Laptops and up      (min-width: 960px)
+   15. Reduced motion
+   16. Hero artwork
+
+   The base styles are for phones. Sections 12 to 14 add to them for wider screens.
+   ========================================================================== */
+
+
+/* 1. VARIABLES
+   ========================================================================== */
+:root {
+  /* Backgrounds, darkest to lightest */
+  --color-ink: #05070f;
+  --color-navy: #0a1024;
+  --color-surface: #101936;
+  --color-surface-hover: #15214a;
+  --color-line: #26345f;
+  --color-field-line: #6479b3;
+
+  /* Text */
+  --color-text: #f3f6ff;
+  --color-text-muted: #aebbdc;
+
+  /* Electric blue: use --color-blue behind white text, --color-blue-bright on dark */
+  --color-blue: #1463f5;
+  --color-blue-hover: #0f52d1;
+  --color-blue-bright: #5cadff;
+
+  /* Prizes */
+  --color-gold: #f5c451;
+  --color-gold-light: #ffe49a;
+  --color-gold-deep: #dc9a1c;
+  --color-gold-ink: #241600;
+  --color-silver: #cfd8ea;
+  --color-bronze: #e2a06e;
+
+  --color-error: #ff9a9a;
+
+  /* Typography: one family, set narrow for headings and normal for text */
+  --font-family: "Saira", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --width-display: 75%;
+
+  /* Shape and spacing */
+  --radius-small: 8px;
+  --radius: 16px;
+  --header-height: 68px;
+  --page-gutter: 20px;
+  --section-space: clamp(72px, 10vw, 128px);
+
+  --transition: 200ms ease;
+}
+
+
+/* 2. BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 12px 20px;
+  border-radius: var(--radius-small);
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+
+/* 3. LAYOUT AND SECTIONS
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline:
+    max(var(--page-gutter), env(safe-area-inset-left))
+    max(var(--page-gutter), env(safe-area-inset-right));
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--raised {
+  background: linear-gradient(var(--color-navy), #0b1430);
+}
+
+.section__header {
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.section__title {
+  font-size: clamp(2.375rem, 6vw, 4rem);
+  font-stretch: var(--width-display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.section__intro {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+
+/* 4. BUTTONS AND ICONS
+   ========================================================================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  background-color: var(--color-blue);
+  color: #fff;
+}
+
+.button--outline {
+  border-color: var(--color-field-line);
+  background-color: rgb(5 7 15 / 55%);
+  color: var(--color-text);
+}
+
+.button--gold {
+  background-color: var(--color-gold);
+  color: var(--color-gold-ink);
+}
+
+.button--small {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 1rem;
+}
+
+.button--block {
+  width: 100%;
+  min-height: 60px;
+  font-size: 1.1875rem;
+}
+
+/* Hover styles only where a real pointer exists, so they never stick on phones */
+@media (hover: hover) {
+  .button--primary:hover {
+    background-color: var(--color-blue-hover);
+    box-shadow: 0 8px 28px rgb(20 99 245 / 45%);
+  }
+
+  .button--outline:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  .button--gold:hover {
+    background-color: var(--color-gold-light);
+    box-shadow: 0 8px 28px rgb(245 196 81 / 28%);
+  }
+}
+
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* 5. HEADER AND NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--header-height);
+  border-bottom: 1px solid rgb(92 173 255 / 16%);
+  background: rgb(5 7 15 / 92%);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.1875rem;
+  font-stretch: var(--width-display);
+  font-weight: 800;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.brand__mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+.brand--large {
+  font-size: 1.625rem;
+}
+
+.brand--large .brand__mark {
+  width: 48px;
+  height: 48px;
+}
+
+.menu-toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: var(--radius-small);
+}
+
+.menu-toggle--close {
+  display: none;
+}
+
+/* Mobile menu: hidden until it is the page target (see the note in index.html) */
+.site-nav {
+  position: fixed;
+  inset: var(--header-height) 0 auto;
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  padding: 8px var(--page-gutter) 24px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-navy);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 55%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    visibility var(--transition);
+}
+
+.site-nav:target {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.site-nav:target ~ .menu-toggle--open {
+  display: none;
+}
+
+.site-nav:target ~ .menu-toggle--close {
+  display: inline-grid;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.site-nav__link:hover {
+  color: var(--color-blue-bright);
+}
+
+
+/* 6. HERO
+   To use a photo instead of the artwork, change --hero-image in section 16
+   to url("your-photo.jpg"). The dark overlays below keep the text readable.
+   ========================================================================== */
+.hero {
+  --art-height: max(380px, 96vw);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: calc(var(--art-height) * 0.86);
+  padding-bottom: 48px;
+}
+
+/* On phones the trophy sits above the text, fading into the page background */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      rgb(5 7 15 / 10%),
+      rgb(5 7 15 / 5%) calc(var(--art-height) * 0.6),
+      var(--color-ink) calc(var(--art-height) * 0.97)
+    ),
+    var(--hero-image) calc(50vw - var(--art-height) * 1.2556) 0 / auto var(--art-height) no-repeat;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 15.2vw, 6.5rem);
+  font-stretch: var(--width-display);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.hero__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__text {
+  max-width: 46ch;
+  margin-top: 18px;
+  color: #d5def5;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero__actions .button {
+  padding-inline: 12px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  margin-top: 36px;
+}
+
+.hero-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.hero-stats__item--prize {
+  grid-column: 1 / -1;
+}
+
+.hero-stats dt {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.hero-stats dd {
+  font-size: 2.25rem;
+  font-stretch: var(--width-display);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hero-stats__item--prize dd {
+  color: var(--color-gold);
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+
+/* 7. PRIZES
+   ========================================================================== */
+.podium {
+  display: grid;
+  gap: 16px;
+}
+
+.prize-card {
+  --card-accent: var(--color-silver);
+
+  position: relative;
+  overflow: hidden;
+  padding: 28px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--color-surface-hover), var(--color-navy) 75%);
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.prize-card--third {
+  --card-accent: var(--color-bronze);
+}
+
+/* Oversized place number, cropped by the card edge */
+.prize-card__rank {
+  position: absolute;
+  right: 14px;
+  bottom: -0.16em;
+  color: var(--card-accent);
+  font-size: 10rem;
+  font-stretch: 50%;
+  font-weight: 900;
+  line-height: 0.8;
+  opacity: 0.16;
+}
+
+.prize-card__place {
+  color: var(--card-accent);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.prize-card__amount {
+  position: relative;
+  margin-top: 14px;
+  font-size: 3.5rem;
+  font-stretch: var(--width-display);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.prize-card__note {
+  position: relative;
+  max-width: 22ch;
+  margin-top: 10px;
+  color: var(--color-text-muted);
+}
+
+.prize-card--first {
+  padding-block: 40px;
+  border-color: var(--color-gold-light);
+  background: linear-gradient(150deg, var(--color-gold-light), var(--color-gold) 45%, var(--color-gold-deep));
+  box-shadow: 0 20px 70px rgb(245 196 81 / 20%);
+  color: var(--color-gold-ink);
+}
+
+.prize-card--first .prize-card__place,
+.prize-card--first .prize-card__note {
+  color: inherit;
+}
+
+.prize-card--first .prize-card__rank {
+  color: #fff;
+  font-size: 11rem;
+  opacity: 0.38;
+}
+
+.prize-card--first .prize-card__amount {
+  font-size: clamp(4.25rem, 20vw, 5.5rem);
+  font-weight: 900;
+}
+
+@media (hover: hover) {
+  .prize-card:hover {
+    border-color: var(--card-accent);
+    transform: translateY(-4px);
+  }
+
+  .prize-card--first:hover {
+    border-color: #fff;
+  }
+}
+
+
+/* 8. TOURNAMENT INFORMATION
+   ========================================================================== */
+.info-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.info-card {
+  position: relative;
+  padding: 22px 72px 22px 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: background-color var(--transition);
+}
+
+.info-card:hover {
+  background: var(--color-surface-hover);
+}
+
+.info-card__icon {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 34px;
+  height: 34px;
+  color: var(--color-blue-bright);
+}
+
+.info-card dt {
+  color: var(--color-text-muted);
+}
+
+.info-card dd {
+  margin-top: 4px;
+  font-size: 1.875rem;
+  font-stretch: var(--width-display);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.info-card small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-stretch: 100%;
+  font-weight: 400;
+}
+
+.bracket {
+  margin-top: 56px;
+}
+
+.bracket__title {
+  margin-bottom: 20px;
+  font-size: 1.625rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+}
+
+.round {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 20px;
+  align-items: center;
+  padding-block: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.round__name {
+  font-weight: 600;
+}
+
+.round__count {
+  grid-row: 1;
+  grid-column: 2;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bar is as wide as its share of 32, and split into one tick per match */
+.round__bar {
+  --tick: calc(100% / var(--matches));
+
+  grid-column: 1 / -1;
+  width: calc(var(--matches) / 32 * 100%);
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-blue-bright) 0 calc(var(--tick) * 0.6),
+    transparent 0 var(--tick)
+  );
+}
+
+.round--final .round__name {
+  color: var(--color-gold);
+}
+
+.round--final .round__bar {
+  background: linear-gradient(90deg, var(--color-gold) 60%, transparent 0);
+}
+
+
+/* 9. REGISTRATION
+   ========================================================================== */
+.registration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.fee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-top: 28px;
+}
+
+.fee__label:first-child {
+  flex-basis: 100%;
+}
+
+.fee__label {
+  color: var(--color-text-muted);
+}
+
+.fee__amount {
+  color: var(--color-gold);
+  font-size: 4rem;
+  font-stretch: var(--width-display);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+  counter-reset: step;
+}
+
+.steps__item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+  max-width: 44ch;
+  padding-top: 4px;
+  counter-increment: step;
+}
+
+.steps__item::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  height: 36px;
+  margin-top: -4px;
+  border: 2px solid var(--color-blue-bright);
+  border-radius: 50%;
+  color: var(--color-blue-bright);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.registration-form {
+  display: grid;
+  gap: 22px 20px;
+  padding: 28px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--color-surface), var(--color-navy));
+  box-shadow: 0 30px 80px rgb(20 99 245 / 14%);
+}
+
+.registration-form__title {
+  font-size: 1.625rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* Text stays at 16px or more so iPhones do not zoom in on focus */
+.field__input {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-field-line);
+  border-radius: var(--radius-small);
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.field__input::placeholder {
+  color: #8493bb;
+  opacity: 1;
+}
+
+.field__input:hover {
+  border-color: var(--color-blue-bright);
+}
+
+.field__input:focus {
+  border-color: var(--color-blue-bright);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgb(92 173 255 / 40%);
+}
+
+/* Marks a field as wrong only after the player has used it or tried to submit */
+.field__input:user-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 1px var(--color-error);
+}
+
+.field__hint {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.registration-form__footer {
+  display: grid;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-line);
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.total strong {
+  color: var(--color-gold);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.form-notice {
+  padding: 14px 16px;
+  border-radius: var(--radius-small);
+  background: rgb(20 99 245 / 18%);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.registration-form__terms {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.registration-form__terms a {
+  color: var(--color-blue-bright);
+}
+
+
+/* 10. RULES
+   ========================================================================== */
+.rules-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.rule-card {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px 16px;
+  align-content: start;
+  padding: 24px 22px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.rule-card:hover {
+  border-color: var(--color-blue-bright);
+  background: var(--color-surface-hover);
+}
+
+.rule-card__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-blue-bright);
+}
+
+.rule-card__title {
+  align-self: center;
+  font-size: 1.375rem;
+  font-stretch: 87.5%;
+  font-weight: 700;
+}
+
+.rule-card p {
+  grid-column: 2;
+  color: var(--color-text-muted);
+}
+
+
+/* 11. FOOTER
+   ========================================================================== */
+.site-footer {
+  padding-block: 56px max(28px, env(safe-area-inset-bottom));
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: 36px;
+}
+
+.site-footer__slogan {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.site-footer__title {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.site-footer__contact {
+  font-style: normal;
+}
+
+.site-footer__list {
+  color: var(--color-text-muted);
+}
+
+.site-footer__list li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-footer__list a {
+  padding-block: 9px;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.site-footer__list a:hover {
+  color: var(--color-blue-bright);
+  text-decoration: underline;
+}
+
+.site-footer__legal {
+  display: grid;
+  gap: 6px;
+  margin-top: 40px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+
+/* Very narrow phones: the hero already has a Register Now button */
+@media (max-width: 359px) {
+  .site-header__cta {
+    display: none;
+  }
+}
+
+
+/* 12. TABLETS AND UP
+   ========================================================================== */
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 32px;
+  }
+
+  .hero__title {
+    font-size: clamp(5rem, 13vw, 6.5rem);
+  }
+
+  .hero__actions {
+    display: flex;
+  }
+
+  .hero__actions .button {
+    padding-inline: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: flex-end;
+    gap: 48px;
+  }
+
+  .podium {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prize-card--first {
+    grid-column: 1 / -1;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .info-card {
+    grid-column: span 2;
+    padding: 72px 20px 22px;
+  }
+
+  .info-card__icon {
+    right: auto;
+    left: 20px;
+  }
+
+  .info-card--wide {
+    grid-column: span 3;
+  }
+
+  .round {
+    grid-template-columns: 170px 1fr 100px;
+  }
+
+  .round__bar {
+    grid-row: 1;
+    grid-column: 2;
+    height: 24px;
+  }
+
+  .round__count {
+    grid-column: 3;
+    text-align: right;
+  }
+
+  .registration-form {
+    grid-template-columns: 1fr 1fr;
+    padding: 36px;
+  }
+
+  .registration-form__title,
+  .registration-form__footer,
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  .rules-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr auto auto;
+    gap: clamp(32px, 7vw, 96px);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+
+
+/* 13. LANDSCAPE PHONES, LAPTOPS AND UP: hero text beside the trophy
+   ========================================================================== */
+@media (min-width: 960px), (min-width: 640px) and (orientation: landscape) {
+  /* The artwork fills the hero, with the overlay darkest behind the text */
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: min(100vh, 60vw);
+    padding-block: calc(var(--header-height) + 40px) 56px;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(transparent 75%, var(--color-ink)),
+      linear-gradient(90deg, rgb(5 7 15 / 94%), rgb(5 7 15 / 80%) 38%, rgb(5 7 15 / 12%) 62%, transparent),
+      var(--hero-image) 72% 40% / cover no-repeat;
+  }
+
+  .hero__title {
+    font-size: clamp(3.25rem, 6.7vw, 6.5rem);
+  }
+
+  .hero__text {
+    max-width: min(46ch, 42vw);
+    margin-top: 24px;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  }
+
+  .hero__actions {
+    margin-top: 34px;
+  }
+
+  .hero-stats {
+    gap: clamp(24px, 3.3vw, 48px);
+    margin-top: clamp(32px, 4vw, 52px);
+  }
+
+  .hero-stats__item--prize dd {
+    font-size: clamp(3rem, 5vw, 4.25rem);
+  }
+}
+
+
+/* 14. LAPTOPS AND UP
+   ========================================================================== */
+@media (min-width: 960px) {
+  :root {
+    --header-height: 76px;
+    --page-gutter: 40px;
+  }
+
+  /* The menu becomes a normal row of links */
+  .site-nav,
+  .site-nav:target {
+    position: static;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 4px;
+    margin-right: 16px;
+  }
+
+  .site-nav__link {
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .menu-toggle,
+  .site-nav:target ~ .menu-toggle--close {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1.375rem;
+  }
+
+  .brand--large {
+    font-size: 1.75rem;
+  }
+
+  /* Podium order: 2nd, 1st, 3rd, all standing on the same baseline */
+  .podium {
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: 20px;
+    align-items: end;
+  }
+
+  .prize-card {
+    min-height: 260px;
+    padding: 32px;
+  }
+
+  .prize-card--first {
+    grid-row: 1;
+    grid-column: 2;
+    min-height: 360px;
+    padding: 44px 40px;
+  }
+
+  .prize-card--first .prize-card__rank {
+    font-size: 13rem;
+  }
+
+  .prize-card--first .prize-card__amount {
+    margin-top: 24px;
+    font-size: clamp(5rem, 7.6vw, 6.25rem);
+  }
+
+  .prize-card--first .prize-card__place {
+    font-size: 1.75rem;
+  }
+
+  .prize-card--first .prize-card__note {
+    font-size: 1.25rem;
+  }
+
+  .info-grid {
+    gap: 16px;
+  }
+
+  .info-card {
+    padding: 84px 28px 28px;
+  }
+
+  .info-card__icon {
+    top: 28px;
+    left: 28px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .info-card dd {
+    font-size: 2.25rem;
+  }
+
+  .bracket {
+    margin-top: 72px;
+  }
+
+  .registration {
+    grid-template-columns: 4fr 7fr;
+    gap: clamp(40px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .rules-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rule-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 30px 28px;
+  }
+
+  .rule-card__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+
+  .rule-card p {
+    grid-column: 1;
+  }
+}
+
+
+/* 15. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+
+/* 16. HERO ARTWORK
+   An original stadium and trophy drawing stored as an inline SVG, so the site
+   needs no image files. It is one long line: turn on word wrap to avoid scrolling.
+   ========================================================================== */
+:root {
+  --hero-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%2304060e'/%3E%3Cstop offset='.6' stop-color='%230a1734'/%3E%3Cstop offset='1' stop-color='%2312306e'/%3E%3C/linearGradient%3E%3ClinearGradient id='p' x2='0' y2='1'%3E%3Cstop stop-color='%23164aa8'/%3E%3Cstop offset='.45' stop-color='%230c2558'/%3E%3Cstop offset='1' stop-color='%23060b1a'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23bfe0ff' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%232f86ff' stop-opacity='0'/%3E%3C/linearGradient%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23cfe6ff' stop-opacity='.95'/%3E%3Cstop offset='.25' stop-color='%235aa6ff' stop-opacity='.4'/%3E%3Cstop offset='1' stop-color='%232f86ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='a'%3E%3Cstop stop-color='%23ffd879' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23f0b429' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='c' width='46' height='26' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='21' cy='5' r='1.4' fill='%232b5fb8'/%3E%3Ccircle cx='5' cy='18' r='1' fill='%231c417f'/%3E%3Ccircle cx='38' cy='2' r='1.8' fill='%231c417f'/%3E%3Ccircle cx='3' cy='3' r='1.4' fill='%236fa8ee'/%3E%3Ccircle cx='5' cy='8' r='1' fill='%23e3bd62'/%3E%3Ccircle cx='28' cy='2' r='1.8' fill='%232b5fb8'/%3E%3Ccircle cx='15' cy='21' r='1.8' fill='%23e3bd62'/%3E%3Ccircle cx='4' cy='19' r='1.8' fill='%236fa8ee'/%3E%3Ccircle cx='4' cy='8' r='1' fill='%23e3bd62'/%3E%3Ccircle cx='9' cy='10' r='1.4' fill='%231c417f'/%3E%3Ccircle cx='35' cy='4' r='1.8' fill='%231c417f'/%3E%3Ccircle cx='36' cy='22' r='1' fill='%232b5fb8'/%3E%3Ccircle cx='38' cy='19' r='1.8' fill='%231c417f'/%3E%3Ccircle cx='24' cy='4' r='1.8' fill='%232b5fb8'/%3E%3Ccircle cx='37' cy='2' r='1.8' fill='%231c417f'/%3E%3Ccircle cx='32' cy='22' r='1.8' fill='%236fa8ee'/%3E%3Ccircle cx='21' cy='15' r='1.8' fill='%236fa8ee'/%3E%3Ccircle cx='24' cy='10' r='1' fill='%231c417f'/%3E%3Ccircle cx='45' cy='25' r='1' fill='%232b5fb8'/%3E%3Ccircle cx='37' cy='10' r='1.8' fill='%236fa8ee'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0h1600v900H0z'/%3E%3Cpath d='M0 250Q800 390 1600 250V600H0Z' fill='%23081128'/%3E%3Cpath d='M0 262Q800 402 1600 262V420Q800 480 0 420Z' fill='url(%23c)' opacity='.75'/%3E%3Cpath d='M0 420Q800 480 1600 420V446Q800 502 0 446Z' fill='%232f86ff' opacity='.5'/%3E%3Cpath d='M0 446Q800 502 1600 446V600H0Z' fill='%23060d20'/%3E%3Cpath d='M0 452Q800 508 1600 452V560H0Z' fill='url(%23c)' opacity='.55'/%3E%3Cpath d='M0 238Q800 378 1600 238V252Q800 392 0 252Z' fill='%2317336b'/%3E%3Cpath d='M0 546h1600v14H0z' fill='%232f86ff' opacity='.75'/%3E%3Cpath d='M0 560h1600v340H0z' fill='url(%23p)'/%3E%3Cpath d='M750 560L845 560L140 900L-190 900Z' fill='%234c9bff' opacity='.09'/%3E%3Cpath d='M940 560L1035 560L800 900L470 900Z' fill='%234c9bff' opacity='.09'/%3E%3Cpath d='M1130 560L1225 560L1460 900L1130 900Z' fill='%234c9bff' opacity='.09'/%3E%3Cg fill='none' stroke='%23a9d2ff' stroke-opacity='.6' stroke-width='3'%3E%3Cellipse cx='1130' cy='722' rx='330' ry='74'/%3E%3Cpath d='M0 722H1600'/%3E%3C/g%3E%3Cpath d='M136 120L204 120L1080 740L700 740Z' fill='url(%23b)' opacity='.55'/%3E%3Cpath d='M166 120h8v150h-8z' fill='%2317336b'/%3E%3Ccircle cx='170' cy='120' r='150' fill='url(%23g)'/%3E%3Cg fill='%23f2f8ff'%3E%3Ccircle cx='134' cy='102' r='6.5'/%3E%3Ccircle cx='152' cy='102' r='6.5'/%3E%3Ccircle cx='170' cy='102' r='6.5'/%3E%3Ccircle cx='188' cy='102' r='6.5'/%3E%3Ccircle cx='206' cy='102' r='6.5'/%3E%3Ccircle cx='134' cy='120' r='6.5'/%3E%3Ccircle cx='152' cy='120' r='6.5'/%3E%3Ccircle cx='170' cy='120' r='6.5'/%3E%3Ccircle cx='188' cy='120' r='6.5'/%3E%3Ccircle cx='206' cy='120' r='6.5'/%3E%3Ccircle cx='134' cy='138' r='6.5'/%3E%3Ccircle cx='152' cy='138' r='6.5'/%3E%3Ccircle cx='170' cy='138' r='6.5'/%3E%3Ccircle cx='188' cy='138' r='6.5'/%3E%3Ccircle cx='206' cy='138' r='6.5'/%3E%3C/g%3E%3Cpath d='M586 190L654 190L1192 740L812 740Z' fill='url(%23b)' opacity='.55'/%3E%3Cpath d='M616 190h8v130h-8z' fill='%2317336b'/%3E%3Ccircle cx='620' cy='190' r='150' fill='url(%23g)'/%3E%3Cg fill='%23f2f8ff'%3E%3Ccircle cx='584' cy='172' r='6.5'/%3E%3Ccircle cx='602' cy='172' r='6.5'/%3E%3Ccircle cx='620' cy='172' r='6.5'/%3E%3Ccircle cx='638' cy='172' r='6.5'/%3E%3Ccircle cx='656' cy='172' r='6.5'/%3E%3Ccircle cx='584' cy='190' r='6.5'/%3E%3Ccircle cx='602' cy='190' r='6.5'/%3E%3Ccircle cx='620' cy='190' r='6.5'/%3E%3Ccircle cx='638' cy='190' r='6.5'/%3E%3Ccircle cx='656' cy='190' r='6.5'/%3E%3Ccircle cx='584' cy='208' r='6.5'/%3E%3Ccircle cx='602' cy='208' r='6.5'/%3E%3Ccircle cx='620' cy='208' r='6.5'/%3E%3Ccircle cx='638' cy='208' r='6.5'/%3E%3Ccircle cx='656' cy='208' r='6.5'/%3E%3C/g%3E%3Cpath d='M816 195L884 195L1250 740L870 740Z' fill='url(%23b)' opacity='.55'/%3E%3Cpath d='M846 195h8v130h-8z' fill='%2317336b'/%3E%3Ccircle cx='850' cy='195' r='150' fill='url(%23g)'/%3E%3Cg fill='%23f2f8ff'%3E%3Ccircle cx='814' cy='177' r='6.5'/%3E%3Ccircle cx='832' cy='177' r='6.5'/%3E%3Ccircle cx='850' cy='177' r='6.5'/%3E%3Ccircle cx='868' cy='177' r='6.5'/%3E%3Ccircle cx='886' cy='177' r='6.5'/%3E%3Ccircle cx='814' cy='195' r='6.5'/%3E%3Ccircle cx='832' cy='195' r='6.5'/%3E%3Ccircle cx='850' cy='195' r='6.5'/%3E%3Ccircle cx='868' cy='195' r='6.5'/%3E%3Ccircle cx='886' cy='195' r='6.5'/%3E%3Ccircle cx='814' cy='213' r='6.5'/%3E%3Ccircle cx='832' cy='213' r='6.5'/%3E%3Ccircle cx='850' cy='213' r='6.5'/%3E%3Ccircle cx='868' cy='213' r='6.5'/%3E%3Ccircle cx='886' cy='213' r='6.5'/%3E%3C/g%3E%3Cpath d='M1436 120L1504 120L1405 740L1025 740Z' fill='url(%23b)' opacity='.55'/%3E%3Cpath d='M1466 120h8v150h-8z' fill='%2317336b'/%3E%3Ccircle cx='1470' cy='120' r='150' fill='url(%23g)'/%3E%3Cg fill='%23f2f8ff'%3E%3Ccircle cx='1434' cy='102' r='6.5'/%3E%3Ccircle cx='1452' cy='102' r='6.5'/%3E%3Ccircle cx='1470' cy='102' r='6.5'/%3E%3Ccircle cx='1488' cy='102' r='6.5'/%3E%3Ccircle cx='1506' cy='102' r='6.5'/%3E%3Ccircle cx='1434' cy='120' r='6.5'/%3E%3Ccircle cx='1452' cy='120' r='6.5'/%3E%3Ccircle cx='1470' cy='120' r='6.5'/%3E%3Ccircle cx='1488' cy='120' r='6.5'/%3E%3Ccircle cx='1506' cy='120' r='6.5'/%3E%3Ccircle cx='1434' cy='138' r='6.5'/%3E%3Ccircle cx='1452' cy='138' r='6.5'/%3E%3Ccircle cx='1470' cy='138' r='6.5'/%3E%3Ccircle cx='1488' cy='138' r='6.5'/%3E%3Ccircle cx='1506' cy='138' r='6.5'/%3E%3C/g%3E%3Ccircle cx='1130' cy='430' r='380' fill='url(%23a)'/%3E%3Cellipse cx='1130' cy='738' rx='170' ry='26' fill='%2302040a' opacity='.6'/%3E%3Cpath d='M980 262L908 250L904 237L982 249Z' fill='%23fad36c' stroke='%23fad36c' stroke-width='.8'/%3E%3Cpath d='M980 262L908 250L912 263L978 275Z' fill='%23fff8dc' stroke='%23fff8dc' stroke-width='.8'/%3E%3Cpath d='M908 250L868 300L854 297L904 237Z' fill='%23f1b62d' stroke='%23f1b62d' stroke-width='.8'/%3E%3Cpath d='M908 250L868 300L882 303L912 263Z' fill='%23ffe8a5' stroke='%23ffe8a5' stroke-width='.8'/%3E%3Cpath d='M868 300L884 372L873 379L854 297Z' fill='%23c78a1d' stroke='%23c78a1d' stroke-width='.8'/%3E%3Cpath d='M868 300L884 372L895 365L882 303Z' fill='%23f6c54f' stroke='%23f6c54f' stroke-width='.8'/%3E%3Cpath d='M884 372L944 424L939 435L873 379Z' fill='%23905a10' stroke='%23905a10' stroke-width='.8'/%3E%3Cpath d='M884 372L944 424L949 413L895 365Z' fill='%23d19420' stroke='%23d19420' stroke-width='.8'/%3E%3Cpath d='M944 424L1046 448L1044 458L939 435Z' fill='%23aa6c15' stroke='%23aa6c15' stroke-width='.8'/%3E%3Cpath d='M944 424L1046 448L1048 438L949 413Z' fill='%23e9ad27' stroke='%23e9ad27' stroke-width='.8'/%3E%3Cpath d='M1280 262L1352 250L1356 237L1278 249Z' fill='%23f1b62d' stroke='%23f1b62d' stroke-width='.8'/%3E%3Cpath d='M1280 262L1352 250L1348 263L1282 275Z' fill='%23ffe8a5' stroke='%23ffe8a5' stroke-width='.8'/%3E%3Cpath d='M1352 250L1392 300L1406 297L1356 237Z' fill='%23aa6c15' stroke='%23aa6c15' stroke-width='.8'/%3E%3Cpath d='M1352 250L1392 300L1378 303L1348 263Z' fill='%23e9ad27' stroke='%23e9ad27' stroke-width='.8'/%3E%3Cpath d='M1392 300L1376 372L1387 379L1406 297Z' fill='%2375470c' stroke='%2375470c' stroke-width='.8'/%3E%3Cpath d='M1392 300L1376 372L1365 365L1378 303Z' fill='%23b97b19' stroke='%23b97b19' stroke-width='.8'/%3E%3Cpath d='M1376 372L1316 424L1321 435L1387 379Z' fill='%235a3508' stroke='%235a3508' stroke-width='.8'/%3E%3Cpath d='M1376 372L1316 424L1311 413L1365 365Z' fill='%23a06513' stroke='%23a06513' stroke-width='.8'/%3E%3Cpath d='M1316 424L1214 448L1216 458L1321 435Z' fill='%23804f0e' stroke='%23804f0e' stroke-width='.8'/%3E%3Cpath d='M1316 424L1214 448L1212 438L1311 413Z' fill='%23c2851c' stroke='%23c2851c' stroke-width='.8'/%3E%3Cellipse cx='1130' cy='212' rx='172' ry='17' fill='%236d430b'/%3E%3Cpath d='M958 212L971 219L975 238L962 232Z' fill='%23d29520' stroke='%23d29520' stroke-width='.8'/%3E%3Cpath d='M971 219L1008 224L1011 244L975 238Z' fill='%23f2bb39' stroke='%23f2bb39' stroke-width='.8'/%3E%3Cpath d='M1008 224L1064 228L1066 248L1011 244Z' fill='%23f4c145' stroke='%23f4c145' stroke-width='.8'/%3E%3Cpath d='M1064 228L1130 229L1130 249L1066 248Z' fill='%23f6c54e' stroke='%23f6c54e' stroke-width='.8'/%3E%3Cpath d='M1130 229L1196 228L1194 248L1130 249Z' fill='%23cb8e1e' stroke='%23cb8e1e' stroke-width='.8'/%3E%3Cpath d='M1196 228L1252 224L1249 244L1194 248Z' fill='%23996012' stroke='%23996012' stroke-width='.8'/%3E%3Cpath d='M1252 224L1289 219L1285 238L1249 244Z' fill='%2371450c' stroke='%2371450c' stroke-width='.8'/%3E%3Cpath d='M1289 219L1302 212L1298 232L1285 238Z' fill='%23613a09' stroke='%23613a09' stroke-width='.8'/%3E%3Cpath d='M962 232L975 238L986 252L974 246Z' fill='%237e4d0e' stroke='%237e4d0e' stroke-width='.8'/%3E%3Cpath d='M975 238L1011 244L1020 257L986 252Z' fill='%23915b11' stroke='%23915b11' stroke-width='.8'/%3E%3Cpath d='M1011 244L1066 248L1070 260L1020 257Z' fill='%23af7116' stroke='%23af7116' stroke-width='.8'/%3E%3Cpath d='M1066 248L1130 249L1130 262L1070 260Z' fill='%23a96b14' stroke='%23a96b14' stroke-width='.8'/%3E%3Cpath d='M1130 249L1194 248L1190 260L1130 262Z' fill='%2388540f' stroke='%2388540f' stroke-width='.8'/%3E%3Cpath d='M1194 248L1249 244L1240 257L1190 260Z' fill='%2374470c' stroke='%2374470c' stroke-width='.8'/%3E%3Cpath d='M1249 244L1285 238L1274 252L1240 257Z' fill='%23653d0a' stroke='%23653d0a' stroke-width='.8'/%3E%3Cpath d='M1285 238L1298 232L1286 246L1274 252Z' fill='%236f440c' stroke='%236f440c' stroke-width='.8'/%3E%3Cpath d='M974 246L986 252L991 336L980 330Z' fill='%23db9e23' stroke='%23db9e23' stroke-width='.8'/%3E%3Cpath d='M986 252L1020 257L1024 341L991 336Z' fill='%23f6c650' stroke='%23f6c650' stroke-width='.8'/%3E%3Cpath d='M1020 257L1070 260L1073 344L1024 341Z' fill='%23fad26b' stroke='%23fad26b' stroke-width='.8'/%3E%3Cpath d='M1070 260L1130 262L1130 345L1073 344Z' fill='%23fad067' stroke='%23fad067' stroke-width='.8'/%3E%3Cpath d='M1130 262L1190 260L1187 344L1130 345Z' fill='%23eeb229' stroke='%23eeb229' stroke-width='.8'/%3E%3Cpath d='M1190 260L1240 257L1236 341L1187 344Z' fill='%23aa6c14' stroke='%23aa6c14' stroke-width='.8'/%3E%3Cpath d='M1240 257L1274 252L1269 336L1236 341Z' fill='%236f430b' stroke='%236f430b' stroke-width='.8'/%3E%3Cpath d='M1274 252L1286 246L1280 330L1269 336Z' fill='%235e3809' stroke='%235e3809' stroke-width='.8'/%3E%3Cpath d='M980 330L991 336L1014 410L1004 405Z' fill='%23bf811b' stroke='%23bf811b' stroke-width='.8'/%3E%3Cpath d='M991 336L1024 341L1041 414L1014 410Z' fill='%23e6aa26' stroke='%23e6aa26' stroke-width='.8'/%3E%3Cpath d='M1024 341L1073 344L1082 417L1041 414Z' fill='%23f4c044' stroke='%23f4c044' stroke-width='.8'/%3E%3Cpath d='M1073 344L1130 345L1130 418L1082 417Z' fill='%23f0b429' stroke='%23f0b429' stroke-width='.8'/%3E%3Cpath d='M1130 345L1187 344L1178 417L1130 418Z' fill='%23bf821b' stroke='%23bf821b' stroke-width='.8'/%3E%3Cpath d='M1187 344L1236 341L1219 414L1178 417Z' fill='%238b5610' stroke='%238b5610' stroke-width='.8'/%3E%3Cpath d='M1236 341L1269 336L1246 410L1219 414Z' fill='%236f430b' stroke='%236f430b' stroke-width='.8'/%3E%3Cpath d='M1269 336L1280 330L1256 405L1246 410Z' fill='%235d3709' stroke='%235d3709' stroke-width='.8'/%3E%3Cpath d='M1004 405L1014 410L1052 465L1046 462Z' fill='%2388540f' stroke='%2388540f' stroke-width='.8'/%3E%3Cpath d='M1014 410L1041 414L1071 468L1052 465Z' fill='%23a36713' stroke='%23a36713' stroke-width='.8'/%3E%3Cpath d='M1041 414L1082 417L1098 470L1071 468Z' fill='%23b07216' stroke='%23b07216' stroke-width='.8'/%3E%3Cpath d='M1082 417L1130 418L1130 470L1098 470Z' fill='%23a56814' stroke='%23a56814' stroke-width='.8'/%3E%3Cpath d='M1130 418L1178 417L1162 470L1130 470Z' fill='%23996012' stroke='%23996012' stroke-width='.8'/%3E%3Cpath d='M1178 417L1219 414L1189 468L1162 470Z' fill='%23603909' stroke='%23603909' stroke-width='.8'/%3E%3Cpath d='M1219 414L1246 410L1208 465L1189 468Z' fill='%23633b0a' stroke='%23633b0a' stroke-width='.8'/%3E%3Cpath d='M1246 410L1256 405L1214 462L1208 465Z' fill='%23673e0a' stroke='%23673e0a' stroke-width='.8'/%3E%3Cpath d='M1046 462L1052 465L1089 498L1086 496Z' fill='%2374470c' stroke='%2374470c' stroke-width='.8'/%3E%3Cpath d='M1052 465L1071 468L1099 499L1089 498Z' fill='%2375470c' stroke='%2375470c' stroke-width='.8'/%3E%3Cpath d='M1071 468L1098 470L1113 500L1099 499Z' fill='%2389550f' stroke='%2389550f' stroke-width='.8'/%3E%3Cpath d='M1098 470L1130 470L1130 500L1113 500Z' fill='%2385520f' stroke='%2385520f' stroke-width='.8'/%3E%3Cpath d='M1130 470L1162 470L1147 500L1130 500Z' fill='%23794a0d' stroke='%23794a0d' stroke-width='.8'/%3E%3Cpath d='M1162 470L1189 468L1161 499L1147 500Z' fill='%2373460c' stroke='%2373460c' stroke-width='.8'/%3E%3Cpath d='M1189 468L1208 465L1171 498L1161 499Z' fill='%2374470c' stroke='%2374470c' stroke-width='.8'/%3E%3Cpath d='M1208 465L1214 462L1174 496L1171 498Z' fill='%23643c0a' stroke='%23643c0a' stroke-width='.8'/%3E%3Cpath d='M1086 496L1089 498L1106 515L1104 514Z' fill='%2371450c' stroke='%2371450c' stroke-width='.8'/%3E%3Cpath d='M1089 498L1099 499L1112 516L1106 515Z' fill='%238b5610' stroke='%238b5610' stroke-width='.8'/%3E%3Cpath d='M1099 499L1113 500L1120 516L1112 516Z' fill='%23a56814' stroke='%23a56814' stroke-width='.8'/%3E%3Cpath d='M1113 500L1130 500L1130 517L1120 516Z' fill='%239f6413' stroke='%239f6413' stroke-width='.8'/%3E%3Cpath d='M1130 500L1147 500L1140 516L1130 517Z' fill='%2371440c' stroke='%2371440c' stroke-width='.8'/%3E%3Cpath d='M1147 500L1161 499L1148 516L1140 516Z' fill='%23623a0a' stroke='%23623a0a' stroke-width='.8'/%3E%3Cpath d='M1161 499L1171 498L1154 515L1148 516Z' fill='%23633b0a' stroke='%23633b0a' stroke-width='.8'/%3E%3Cpath d='M1171 498L1174 496L1156 514L1154 515Z' fill='%23633b0a' stroke='%23633b0a' stroke-width='.8'/%3E%3Cpath d='M1104 514L1106 515L1093 532L1090 530Z' fill='%23f7c855' stroke='%23f7c855' stroke-width='.8'/%3E%3Cpath d='M1106 515L1112 516L1102 533L1093 532Z' fill='%23ffe69f' stroke='%23ffe69f' stroke-width='.8'/%3E%3Cpath d='M1112 516L1120 516L1115 534L1102 533Z' fill='%23ffebb1' stroke='%23ffebb1' stroke-width='.8'/%3E%3Cpath d='M1120 516L1130 517L1130 534L1115 534Z' fill='%23ffdf87' stroke='%23ffdf87' stroke-width='.8'/%3E%3Cpath d='M1130 517L1140 516L1145 534L1130 534Z' fill='%23f9ce62' stroke='%23f9ce62' stroke-width='.8'/%3E%3Cpath d='M1140 516L1148 516L1158 533L1145 534Z' fill='%23e1a525' stroke='%23e1a525' stroke-width='.8'/%3E%3Cpath d='M1148 516L1154 515L1167 532L1158 533Z' fill='%23b27417' stroke='%23b27417' stroke-width='.8'/%3E%3Cpath d='M1154 515L1156 514L1170 530L1167 532Z' fill='%2388540f' stroke='%2388540f' stroke-width='.8'/%3E%3Cpath d='M1090 530L1093 532L1093 548L1090 546Z' fill='%23e5a926' stroke='%23e5a926' stroke-width='.8'/%3E%3Cpath d='M1093 532L1102 533L1102 549L1093 548Z' fill='%23f8cc5d' stroke='%23f8cc5d' stroke-width='.8'/%3E%3Cpath d='M1102 533L1115 534L1115 550L1102 549Z' fill='%23fedc82' stroke='%23fedc82' stroke-width='.8'/%3E%3Cpath d='M1115 534L1130 534L1130 550L1115 550Z' fill='%23fbd46f' stroke='%23fbd46f' stroke-width='.8'/%3E%3Cpath d='M1130 534L1145 534L1145 550L1130 550Z' fill='%23e1a525' stroke='%23e1a525' stroke-width='.8'/%3E%3Cpath d='M1145 534L1158 533L1158 549L1145 550Z' fill='%23bb7e1a' stroke='%23bb7e1a' stroke-width='.8'/%3E%3Cpath d='M1158 533L1167 532L1167 548L1158 549Z' fill='%2377490d' stroke='%2377490d' stroke-width='.8'/%3E%3Cpath d='M1167 532L1170 530L1170 546L1167 548Z' fill='%2374470c' stroke='%2374470c' stroke-width='.8'/%3E%3Cpath d='M1090 546L1093 548L1110 561L1108 560Z' fill='%2372450c' stroke='%2372450c' stroke-width='.8'/%3E%3Cpath d='M1093 548L1102 549L1114 562L1110 561Z' fill='%2375480c' stroke='%2375480c' stroke-width='.8'/%3E%3Cpath d='M1102 549L1115 550L1122 562L1114 562Z' fill='%237f4e0e' stroke='%237f4e0e' stroke-width='.8'/%3E%3Cpath d='M1115 550L1130 550L1130 562L1122 562Z' fill='%2371440c' stroke='%2371440c' stroke-width='.8'/%3E%3Cpath d='M1130 550L1145 550L1138 562L1130 562Z' fill='%236e420b' stroke='%236e420b' stroke-width='.8'/%3E%3Cpath d='M1145 550L1158 549L1146 562L1138 562Z' fill='%235e3809' stroke='%235e3809' stroke-width='.8'/%3E%3Cpath d='M1158 549L1167 548L1150 561L1146 562Z' fill='%235f3809' stroke='%235f3809' stroke-width='.8'/%3E%3Cpath d='M1167 548L1170 546L1152 560L1150 561Z' fill='%23623b0a' stroke='%23623b0a' stroke-width='.8'/%3E%3Cpath d='M1108 560L1110 561L1106 613L1104 612Z' fill='%23e0a424' stroke='%23e0a424' stroke-width='.8'/%3E%3Cpath d='M1110 561L1114 562L1112 614L1106 613Z' fill='%23f9cf64' stroke='%23f9cf64' stroke-width='.8'/%3E%3Cpath d='M1114 562L1122 562L1120 614L1112 614Z' fill='%23fcd878' stroke='%23fcd878' stroke-width='.8'/%3E%3Cpath d='M1122 562L1130 562L1130 615L1120 614Z' fill='%23f9cd61' stroke='%23f9cd61' stroke-width='.8'/%3E%3Cpath d='M1130 562L1138 562L1140 614L1130 615Z' fill='%23ecb028' stroke='%23ecb028' stroke-width='.8'/%3E%3Cpath d='M1138 562L1146 562L1148 614L1140 614Z' fill='%23b07216' stroke='%23b07216' stroke-width='.8'/%3E%3Cpath d='M1146 562L1150 561L1154 613L1148 614Z' fill='%2372450c' stroke='%2372450c' stroke-width='.8'/%3E%3Cpath d='M1150 561L1152 560L1156 612L1154 613Z' fill='%235d3709' stroke='%235d3709' stroke-width='.8'/%3E%3Cpath d='M1104 612L1106 613L1080 638L1076 636Z' fill='%23f9ce62' stroke='%23f9ce62' stroke-width='.8'/%3E%3Cpath d='M1106 613L1112 614L1092 640L1080 638Z' fill='%23ffe18d' stroke='%23ffe18d' stroke-width='.8'/%3E%3Cpath d='M1112 614L1120 614L1109 641L1092 640Z' fill='%23ffe290' stroke='%23ffe290' stroke-width='.8'/%3E%3Cpath d='M1120 614L1130 615L1130 641L1109 641Z' fill='%23fedd84' stroke='%23fedd84' stroke-width='.8'/%3E%3Cpath d='M1130 615L1140 614L1151 641L1130 641Z' fill='%23f8ca5a' stroke='%23f8ca5a' stroke-width='.8'/%3E%3Cpath d='M1140 614L1148 614L1168 640L1151 641Z' fill='%23e4a826' stroke='%23e4a826' stroke-width='.8'/%3E%3Cpath d='M1148 614L1154 613L1180 638L1168 640Z' fill='%23b07316' stroke='%23b07316' stroke-width='.8'/%3E%3Cpath d='M1154 613L1156 612L1184 636L1180 638Z' fill='%23955d11' stroke='%23955d11' stroke-width='.8'/%3E%3Cpath d='M1076 636L1080 638L1052 655L1046 652Z' fill='%23f7c856' stroke='%23f7c856' stroke-width='.8'/%3E%3Cpath d='M1080 638L1092 640L1071 658L1052 655Z' fill='%23f9cf65' stroke='%23f9cf65' stroke-width='.8'/%3E%3Cpath d='M1092 640L1109 641L1098 660L1071 658Z' fill='%23fcd675' stroke='%23fcd675' stroke-width='.8'/%3E%3Cpath d='M1109 641L1130 641L1130 660L1098 660Z' fill='%23f8ca5a' stroke='%23f8ca5a' stroke-width='.8'/%3E%3Cpath d='M1130 641L1151 641L1162 660L1130 660Z' fill='%23f3bc3a' stroke='%23f3bc3a' stroke-width='.8'/%3E%3Cpath d='M1151 641L1168 640L1189 658L1162 660Z' fill='%23e3a625' stroke='%23e3a625' stroke-width='.8'/%3E%3Cpath d='M1168 640L1180 638L1208 655L1189 658Z' fill='%23bf821b' stroke='%23bf821b' stroke-width='.8'/%3E%3Cpath d='M1180 638L1184 636L1214 652L1208 655Z' fill='%23ad6f15' stroke='%23ad6f15' stroke-width='.8'/%3E%3Cpath d='M1034 652L1041 656L1034 672L1026 668Z' fill='%23203c79' stroke='%23203c79' stroke-width='.8'/%3E%3Cpath d='M1041 656L1062 659L1056 675L1034 672Z' fill='%2325458c' stroke='%2325458c' stroke-width='.8'/%3E%3Cpath d='M1062 659L1093 661L1090 678L1056 675Z' fill='%232a4fa0' stroke='%232a4fa0' stroke-width='.8'/%3E%3Cpath d='M1093 661L1130 662L1130 678L1090 678Z' fill='%23274995' stroke='%23274995' stroke-width='.8'/%3E%3Cpath d='M1130 662L1167 661L1170 678L1130 678Z' fill='%23213e7e' stroke='%23213e7e' stroke-width='.8'/%3E%3Cpath d='M1167 661L1198 659L1204 675L1170 678Z' fill='%231b3368' stroke='%231b3368' stroke-width='.8'/%3E%3Cpath d='M1198 659L1219 656L1226 672L1204 675Z' fill='%23122143' stroke='%23122143' stroke-width='.8'/%3E%3Cpath d='M1219 656L1226 652L1234 668L1226 672Z' fill='%230d1934' stroke='%230d1934' stroke-width='.8'/%3E%3Cpath d='M1026 668L1034 672L1023 726L1014 722Z' fill='%23213d7b' stroke='%23213d7b' stroke-width='.8'/%3E%3Cpath d='M1034 672L1056 675L1048 730L1023 726Z' fill='%23264790' stroke='%23264790' stroke-width='.8'/%3E%3Cpath d='M1056 675L1090 678L1086 733L1048 730Z' fill='%23284a97' stroke='%23284a97' stroke-width='.8'/%3E%3Cpath d='M1090 678L1130 678L1130 734L1086 733Z' fill='%2325458c' stroke='%2325458c' stroke-width='.8'/%3E%3Cpath d='M1130 678L1170 678L1174 733L1130 734Z' fill='%23203c7a' stroke='%23203c7a' stroke-width='.8'/%3E%3Cpath d='M1170 678L1204 675L1212 730L1174 733Z' fill='%23182c5a' stroke='%23182c5a' stroke-width='.8'/%3E%3Cpath d='M1204 675L1226 672L1237 726L1212 730Z' fill='%23112042' stroke='%23112042' stroke-width='.8'/%3E%3Cpath d='M1226 672L1234 668L1246 722L1237 726Z' fill='%230d1934' stroke='%230d1934' stroke-width='.8'/%3E%3Cpath d='M1002 722L1012 727L1008 743L998 738Z' fill='%23f4bf42' stroke='%23f4bf42' stroke-width='.8'/%3E%3Cpath d='M1012 727L1039 731L1037 747L1008 743Z' fill='%23fdda7d' stroke='%23fdda7d' stroke-width='.8'/%3E%3Cpath d='M1039 731L1081 734L1079 750L1037 747Z' fill='%23ffe7a1' stroke='%23ffe7a1' stroke-width='.8'/%3E%3Cpath d='M1081 734L1130 735L1130 751L1079 750Z' fill='%23ffe9a8' stroke='%23ffe9a8' stroke-width='.8'/%3E%3Cpath d='M1130 735L1179 734L1181 750L1130 751Z' fill='%23f8cc5f' stroke='%23f8cc5f' stroke-width='.8'/%3E%3Cpath d='M1179 734L1221 731L1223 747L1181 750Z' fill='%23d19420' stroke='%23d19420' stroke-width='.8'/%3E%3Cpath d='M1221 731L1248 727L1252 743L1223 747Z' fill='%238e5810' stroke='%238e5810' stroke-width='.8'/%3E%3Cpath d='M1248 727L1258 722L1262 738L1252 743Z' fill='%2373460c' stroke='%2373460c' stroke-width='.8'/%3E%3Cpath d='M1130 294L1168 316L1168 360L1130 382L1092 360L1092 316Z' fill='%230a1734' stroke='%23ffe08a' stroke-width='5'/%3E%3Cpath d='M1130 322L1145 333L1139 351L1121 351L1115 333Z' fill='%23ffe08a'/%3E%3Cpath d='M1130 322L1130 302M1145 333L1164 327M1139 351L1151 367M1121 351L1109 367M1115 333L1096 327' stroke='%23ffe08a' stroke-width='5'/%3E%3C/svg%3E");
+}
